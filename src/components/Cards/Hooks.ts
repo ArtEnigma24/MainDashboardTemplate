@@ -1,21 +1,21 @@
-import { useState } from "react";
-import { cardsValues } from "./Constant";
+import { useState } from 'react'
+import { cardsValues } from './constant'
 
-type CardItem = typeof cardsValues[number];
+type CardItem = (typeof cardsValues)[number]
 
 export const useCardModal = () => {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<CardItem | null>(null);
+  const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState<CardItem | null>(null)
 
   const handleOpen = (item: CardItem) => {
-    setSelected(item);
-    setOpen(true);
-  };
+    setSelected(item)
+    setOpen(true)
+  }
 
   const handleClose = () => {
-    setOpen(false);
-    setSelected(null);
-  };
+    setOpen(false)
+    setSelected(null)
+  }
 
-  return { open, selected, handleOpen, handleClose };
-};
+  return { open, selected, handleOpen, handleClose }
+}

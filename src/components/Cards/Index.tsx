@@ -1,55 +1,95 @@
-import { cardsValues } from "./Constant"
-import SingleSignOnImg from "../../assets/main-ToskYzJH.png"
-import { Bell, X } from "lucide-react"
-import { useCardModal } from "./Hooks"
-import { Dialog, DialogContent, DialogTitle, IconButton } from "@mui/material"
+import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material'
+import { Bell, ExternalLink, X } from 'lucide-react'
+import SingleSignOnImg from '../../assets/main-ToskYzJH.png'
+import { cardsValues } from './constant'
+import { useCardModal } from './hooks'
 
 const Index = () => {
-  const { open, selected, handleOpen, handleClose } = useCardModal();
+  const { open, selected, handleOpen, handleClose } = useCardModal()
   return (
-    <div className="p-4">
-      <div className="max-w-xs mb-8">
-        <img src={SingleSignOnImg} alt="Single Sign On" className="w-full object-contain" />
+    <div className='p-4'>
+  
+      <div className='max-w-xs mb-10'>
+        <img src={SingleSignOnImg} alt='Single Sign On' className='w-full object-contain' />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+      {/* Grid */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8'>
         {cardsValues.map((item, index) => (
-          <div key={index}  className="rounded-md group relative flex flex-col bg-white shadow-md border border-gray-100 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div
+            key={index}
+            className='group relative flex flex-col bg-white rounded-2xl shadow-md border border-gray-100 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl overflow-visible'
+          >
+            {/* Bell badge */}
             {item.PendingNotif > 0 && (
-              <div className="absolute -top-3 -right-3 z-10">
-                <div className="relative w-9 h-9" onClick={() => handleOpen(item)}>             
-                  <span className="text-[15px] absolute top-[-1px] right-[-1px] min-w-[30px] h-[30px] px-1 bg-blue-700 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+              <div className='absolute -top-4 -right-4 z-10'>
+                <button
+                  onClick={() => handleOpen(item)}
+                  className='relative flex items-end justify-end w-11 h-11 cursor-pointer'
+                >
+                  <Bell
+                    size={40}
+                    className='text-yellow-400 drop-shadow-md'
+                    fill='currentColor'
+                    strokeWidth={1}
+                  />
+                  <span className='absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow'>
                     {item.PendingNotif}
                   </span>
-                </div>
+                </button>
               </div>
             )}
-            <div className="h-44 w-full overflow-hidden bg-gray-50 flex items-center justify-center">
-              <img src={item.Src}  alt={item.Title}  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+
+            {/* Image */}
+            <div className='h-48 w-full overflow-hidden rounded-t-2xl bg-gray-50'>
+              <img
+                src={item.Src}
+                alt={item.Title}
+                className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+              />
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-3 border-t border-gray-100 flex items-center justify-between">
-              <h5 className="text-sm font-semibold text-gray-700 uppercase tracking-wide truncate">
+            <div className='px-4 py-3 flex items-center justify-between border-t border-gray-100 rounded-b-2xl bg-white'>
+              <h5 className='text-sm font-semibold text-gray-700 uppercase tracking-wide truncate'>
                 {item.Title}
               </h5>
-              {item.PendingNotif > 0 && (
-                <span className="ml-2 shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 text-xs font-bold">
-                  {item.PendingNotif}
-                </span>
-              )}
+              <ExternalLink
+                size={15}
+                className='shrink-0 ml-2 text-gray-300 group-hover:text-green-600 transition-colors duration-200'
+              />
             </div>
           </div>
         ))}
       </div>
-      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="lg">
-        <DialogTitle className="flex items-center justify-between pr-2">
-          <span className="font-semibold text-gray-800">{selected?.Title}</span>
-          <IconButton onClick={handleClose} size="small">
+
+      {/* Dialog */}
+      <Dialog open={open} onClose={handleClose} fullWidth maxWidth='sm'>
+        <DialogTitle className='flex items-center justify-between pr-2 border-b border-gray-100'>
+          <div className='flex items-center gap-2'>
+            {(selected?.PendingNotif ?? 0) > 0 && (
+              <Bell size={18} className='text-yellow-400' fill='currentColor' strokeWidth={1} />
+            )}
+            <span className='font-semibold text-gray-800'>{selected?.Title}</span>
+          </div>
+          <IconButton onClick={handleClose} size='small'>
             <X size={18} />
           </IconButton>
-        </DialogTitle>  
+        </DialogTitle>
+        <DialogContent className='p-0'>
+          {selected?.Src && (
+            <img src={selected.Src} alt={selected.Title} className='w-full object-cover' />
+          )}
+          {(selected?.PendingNotif ?? 0) > 0 && (
+            <div className='flex items-center gap-2 px-4 py-3 bg-red-50 border-t border-red-100'>
+              <span className='w-2 h-2 rounded-full bg-red-500 shrink-0' />
+              <p className='text-sm text-red-600 font-medium'>
+                {(selected?.PendingNotif ?? 0)} pending notification{(selected?.PendingNotif ?? 0) > 1 ? 's' : ''}
+              </p>
+            </div>
+          )}
+        </DialogContent>
       </Dialog>
-      <DialogContent/>
     </div>
   )
 }

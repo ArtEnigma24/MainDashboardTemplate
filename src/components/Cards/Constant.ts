@@ -1,26 +1,26 @@
-import OrfpSignIn from "../../assets/orfp-CZFZv6w5.png";
-import SCSign from "../../assets/sc-BeNc7O_7.png";
-import CXSign from "../../assets/cx-VbgiMR9a.png";
-import PCFSign from "../../assets/pcf-DWqtHy_Y.png";
+import CXSign from '../../assets/cx-VbgiMR9a.png'
+import OrfpSignIn from '../../assets/orfp-CZFZv6w5.png'
+import PCFSign from '../../assets/pcf-DWqtHy_Y.png'
+import SCSign from '../../assets/sc-BeNc7O_7.png'
 
 export const cardsValues = [
   {
-    Title: "Request for Payment",
+    Title: 'Request for Payment',
     Src: OrfpSignIn,
     PendingNotif: 5,
   },
   {
-    Title: "Supply Connect",
+    Title: 'Supply Connect',
     Src: SCSign,
     PendingNotif: 10,
   },
   {
-    Title: "Customer Experience",
+    Title: 'Customer Experience',
     Src: CXSign,
     PendingNotif: 0,
   },
   {
-    Title: "Petty Cash",
+    Title: 'Petty Cash',
     Src: PCFSign,
     PendingNotif: 0,
   },

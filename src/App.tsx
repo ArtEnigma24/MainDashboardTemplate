@@ -1,26 +1,20 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
-import Cards from './components/Cards/Index';
-import Sidebar from './components/Sidebar/Index'
-import { SidebarProvider, useSidebarContext } from './components/Sidebar/Context'
-import BgImage from "./assets/gren-B1Q_fj1t.png"
-
-const Layout = () => {
-  const { collapsed } = useSidebarContext()
-  return (
-    <div className='min-h-screen bg-cover bg-no-repeat' style={{ backgroundImage: `url(${BgImage})` }}>
-      <Sidebar />
-      <main className={`p-5 transition-all duration-200 ease-in-out ${collapsed ? 'ml-16' : 'ml-64'}`}>
-        <Cards />
-      </main>
-    </div>
-  )
-}
+import Layout from './components/Layout/index'
+import { SidebarProvider } from './components/Sidebar/context'
+import { useAppSelector } from './components/app/hooks'
+import Login from './components/Login/index'
 
 function App() {
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated)
   return (
     <SidebarProvider>
-      <Layout />
-    </SidebarProvider>
+    <Routes>
+        <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
+        <Route  path="/" element={isAuthenticated ? <Layout /> : <Navigate to="/login" replace />} />
+        <Route path="/dashboard" element={isAuthenticated ? <Layout /> : <Navigate to="/login" replace />}/>
+    </Routes>
+</SidebarProvider>
   )
 }
 
