@@ -1,17 +1,17 @@
 import { configureStore } from '@reduxjs/toolkit'
-// import authReducer, { authApi } from './api/authSlice'
+import authReducer from './api/authSlice'
+import { authApi } from './api/authApi'
+import { dashboardApi } from './api/dashboardSlice'
 
 export const store = configureStore({
   reducer: {
-    // auth: authReducer,
-    // [authApi.reducerPath]: authApi.reducer,
+    auth: authReducer,
+    [authApi.reducerPath]: authApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      // rules here
-    }),
-  // .concat(authApi.middleware)
+    getDefaultMiddleware().concat(authApi.middleware, dashboardApi.middleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>

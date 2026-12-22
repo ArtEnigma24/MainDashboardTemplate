@@ -11,7 +11,7 @@ axios.defaults.withCredentials = true
 axios.interceptors.request.use((config) => {
   if (APP_ENVIRONMENT === 'development') {
     const user = store.getState().auth.user
-    let token: string | undefined = user?.accessToken
+    let token: string | undefined = user?.token
 
     if (!token) {
       token = Cookies.get('access_token')
